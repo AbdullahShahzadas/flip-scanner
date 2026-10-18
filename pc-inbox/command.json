@@ -1,5 +1,5 @@
 {
-  "id": "cmd-get-errors",
-  "command": "$app = \"C:\\Users\\Abdullah G\\Desktop\\Website\\flip-scanner-app\"\n$dir = if (Test-Path \"$app\\android\\gradlew.bat\") { \"$app\\android\" } else { $app }\n$env:JAVA_HOME = \"C:\\Users\\Abdullah G\\Desktop\\Website\\flip-scanner\\tools\\jdk-21\"\n$env:ANDROID_HOME = \"C:\\Users\\Abdullah G\\Desktop\\Website\\flip-scanner\\Android\\Sdk\"\n$env:ANDROID_SDK_ROOT = $env:ANDROID_HOME\n$env:Path = \"$env:JAVA_HOME\\bin;$env:Path\"\ncd $dir\n\"=== running build, capturing errors ===\"\n.\\gradlew.bat assembleDebug 2>&1 | Select-String -Pattern \"^e:|error:|FAILED\" | Select-Object -First 25\n\"=== done ===\"\n",
-  "timeout_seconds": 600
+  "id": "cmd-revert-build",
+  "command": "$app = \"C:\\Users\\Abdullah G\\Desktop\\Website\\flip-scanner-app\"\n$dir = if (Test-Path \"$app\\android\\gradlew.bat\") { \"$app\\android\" } else { $app }\ngit -C $app fetch origin 2>&1 | Select-Object -Last 1\ngit -C $app reset --hard origin/main 2>&1 | Select-Object -Last 1\n$env:JAVA_HOME = \"C:\\Users\\Abdullah G\\Desktop\\Website\\flip-scanner\\tools\\jdk-21\"\n$env:ANDROID_HOME = \"C:\\Users\\Abdullah G\\Desktop\\Website\\flip-scanner\\Android\\Sdk\"\n$env:ANDROID_SDK_ROOT = $env:ANDROID_HOME\n$env:Path = \"$env:JAVA_HOME\\bin;$env:Path\"\ncd $dir\n.\\gradlew.bat assembleDebug 2>&1 | Select-Object -Last 15\n\"=== APK? ===\"\nGet-ChildItem \"$app\\android\\app\\build\\outputs\\apk\\debug\" -Filter \"*.apk\" | Select-Object Name, @{n=\"MB\";e={[math]::Round($_.Length/1MB,1)}}, LastWriteTime\n",
+  "timeout_seconds": 900
 }
