@@ -1,5 +1,5 @@
 {
-  "id": "check-localhost-001",
-  "command": "Write-Output \"=== WEBSITE ===\"\nGet-ChildItem \"C:\\Users\\Abdullah G\\Desktop\\Website\" | Select-Object Name, LastWriteTime | Format-Table -AutoSize | Out-String\nWrite-Output \"=== PORTS ===\"\nGet-NetTCPConnection -LocalPort 8080,5050 -State Listen -ErrorAction SilentlyContinue | Select-Object LocalPort, OwningProcess, State | Format-Table -AutoSize | Out-String\nWrite-Output \"=== PROCESSES ===\"\n$ports = Get-NetTCPConnection -LocalPort 8080,5050 -State Listen -ErrorAction SilentlyContinue\n$ports | ForEach-Object { Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue | Select-Object Id, ProcessName, Path }\nWrite-Output \"=== 8080 ===\"\ntry { $r = Invoke-WebRequest -Uri \"http://localhost:8080/\" -UseBasicParsing -TimeoutSec 5; \"STATUS: $($r.StatusCode) LEN: $($r.Content.Length)\"; $r.Content.Substring(0, [Math]::Min(400, $r.Content.Length)) } catch { \"ERROR 8080: $($_.Exception.Message)\" }\nWrite-Output \"=== 5050 ===\"\ntry { $r = Invoke-WebRequest -Uri \"http://localhost:5050/\" -UseBasicParsing -TimeoutSec 5; \"STATUS: $($r.StatusCode) LEN: $($r.Content.Length)\"; $r.Content.Substring(0, [Math]::Min(400, $r.Content.Length)) } catch { \"ERROR 5050: $($_.Exception.Message)\" }\n",
+  "id": "open-localhost-001",
+  "command": "Start-Process \"http://localhost:5050/\"\nStart-Process \"http://localhost:8080/\"\n\"Opened 5050 and 8080\"",
   "workdir": "C:\\Users\\Abdullah G\\Desktop\\Website"
 }
