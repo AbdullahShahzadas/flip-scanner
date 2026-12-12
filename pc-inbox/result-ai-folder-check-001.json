@@ -1,0 +1,6 @@
+﻿{
+    "id":  "ai-folder-check-001",
+    "exit_code":  0,
+    "output":  "\r\nMode   Length Name  \r\n----   ------ ----  \r\nd-----        python\r\n\r\n\r\n\r\n--- Python files ---\r\nC:\\Users\\Abdullah G\\Desktop\\Ai (UNI S,S)\\python\\calculator\\main.py\r\n",
+    "finished_at":  "2026-12-12T07:18:14.5312975Z"
+}
