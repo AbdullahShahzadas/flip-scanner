@@ -1,5 +1,5 @@
 {
-  "id": "ai-folder-check-001",
-  "command": "Get-ChildItem -LiteralPath . | Select-Object Mode,Length,Name | Format-Table -AutoSize | Out-String; '--- Python files ---'; Get-ChildItem -LiteralPath . -Recurse -Filter *.py -ErrorAction SilentlyContinue | Select-Object -First 50 -ExpandProperty FullName",
+  "id": "ai-calc-read-001",
+  "command": "$i=0; Get-Content -LiteralPath 'python\\calculator\\main.py' | ForEach-Object { $i++; '{0,3}: {1}' -f $i, $_ }; '--- compile check ---'; python -m py_compile 'python\\calculator\\main.py'; if ($LASTEXITCODE -eq 0) { 'COMPILE OK' } else { 'COMPILE FAILED' }; python --version",
   "workdir": "C:\\Users\\Abdullah G\\Desktop\\Ai (UNI S,S)"
 }
